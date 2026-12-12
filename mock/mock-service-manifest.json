@@ -1,0 +1,14 @@
+{
+  "manifestVersion" : "1.0",
+  "resourceId" : "6b1d84b0a6c2305e5c525c18",
+  "artifactId" : "product-catalog-mcp",
+  "targetProtocolVersion" : "2026-07-28",
+  "expectedCapabilities" : {
+    "tools" : 8,
+    "resources" : 2,
+    "prompts" : 2
+  },
+  "mockEndpointPattern" : "{mockServiceBaseUrl}/v1/api/{mocks|private-mocks}/{mockUrl}/mcp",
+  "mockServiceOwner" : "Mock Service lifecycle stage (fsp-api-mock-svc)",
+  "note" : "This manifest only declares what the mock should expose once generated from this resource's design -- the mock server itself is generated, stored and run entirely by fsp-api-mock-svc, not by this bundle. It is not embedded here and has no file in this bundle; this manifest exists so the expected tool/resource/prompt counts can be checked against the mock actually generated for this resource."
+}
