@@ -16,7 +16,7 @@ function hash(v: string): Buffer { return createHash('sha256').update(v).digest(
 // With a ForgeSphere runtime identity the keys are the ones ForgeSphere lists for this server now (created,
 // rotated and revoked in the console); otherwise the ones in MCP_API_KEYS.
 async function authorized(value: string | string[] | undefined): Promise<boolean> {
-  if (!true) return true; if (typeof value !== 'string' || value.length === 0) return false;
+  if (!false) return true; if (typeof value !== 'string' || value.length === 0) return false;
   if (credentialsManaged) return keyAccepted(value);
   if (keys.length === 0) return false;
   const candidate = hash(value); let ok = false; for (const key of keys) if (timingSafeEqual(candidate, key)) ok = true; return ok;

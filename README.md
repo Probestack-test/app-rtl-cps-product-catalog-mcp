@@ -15,7 +15,6 @@ Set these before starting the server (see `.env.example` for the blank list).
 | Variable | Required for | Where it comes from |
 | --- | --- | --- |
 | `UPSTREAM_BASE_URL` | Every HTTP-bound tool | The target API's base URL (https://dummyjson.com). |
-| `MCP_API_KEYS` | Clients calling this server | Comma-separated keys you issue to your own MCP clients. |
 
 ## Resources and completions
 

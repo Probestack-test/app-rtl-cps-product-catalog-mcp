@@ -6,7 +6,7 @@
   "language" : "TYPESCRIPT",
   "languageVersion" : "22",
   "transport" : "STREAMABLE_HTTP",
-  "authentication" : "API_KEY",
+  "authentication" : "NONE",
   "logging" : "CONSOLE",
   "observability" : [ "HEALTH_CHECKS", "METRICS" ],
   "resiliency" : [ "TIMEOUTS", "RETRY", "CIRCUIT_BREAKER" ],

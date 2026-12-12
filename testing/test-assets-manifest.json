@@ -2,7 +2,7 @@
   "manifestVersion" : "1.0",
   "targetProtocolVersion" : "2026-07-28",
   "transport" : "STREAMABLE_HTTP",
-  "authentication" : "API_KEY",
+  "authentication" : "NONE",
   "toolCount" : 8,
   "bindingCoverage" : {
     "HTTP" : 6,
