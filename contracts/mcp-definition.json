@@ -1,0 +1,406 @@
+{
+  "documentStandard" : "FORGESPHERE_MCP_DEFINITION",
+  "documentVersion" : "1.0",
+  "name" : "product-catalog-mcp",
+  "displayName" : "Product Catalog MCP",
+  "description" : "Search, read and manage products of a demo shop: products, categories, prices with tax and product pages.",
+  "version" : "1.0.0",
+  "targetProtocolVersion" : "2026-07-28",
+  "transport" : "STREAMABLE_HTTP",
+  "capabilities" : {
+    "tools" : { },
+    "resources" : { },
+    "prompts" : { }
+  },
+  "security" : {
+    "type" : "NONE"
+  },
+  "tools" : [ {
+    "name" : "search_products",
+    "description" : "Search products by words in their title or description",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "q" : {
+          "type" : "string",
+          "description" : "Words to look for"
+        },
+        "limit" : {
+          "type" : "integer",
+          "minimum" : 1,
+          "maximum" : 50,
+          "default" : 10,
+          "description" : "How many to return"
+        },
+        "skip" : {
+          "type" : "integer",
+          "minimum" : 0,
+          "default" : 0,
+          "description" : "How many to skip"
+        }
+      },
+      "required" : [ "q" ]
+    },
+    "bindingType" : "HTTP",
+    "http" : {
+      "method" : "GET",
+      "path" : "/products/search",
+      "pathParams" : [ ],
+      "query" : [ {
+        "arg" : "q",
+        "name" : "q"
+      }, {
+        "arg" : "limit",
+        "name" : "limit"
+      }, {
+        "arg" : "skip",
+        "name" : "skip"
+      } ],
+      "headers" : [ ],
+      "bodyArg" : ""
+    },
+    "binding" : {
+      "type" : "HTTP",
+      "method" : "GET",
+      "path" : "/products/search",
+      "pathParameters" : [ ],
+      "queryParameters" : [ {
+        "argument" : "q",
+        "name" : "q"
+      }, {
+        "argument" : "limit",
+        "name" : "limit"
+      }, {
+        "argument" : "skip",
+        "name" : "skip"
+      } ],
+      "headers" : [ ],
+      "bodyArgument" : ""
+    }
+  }, {
+    "name" : "get_product",
+    "description" : "Get one product with its price, stock and reviews",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "minimum" : 1,
+          "description" : "Product id"
+        }
+      },
+      "required" : [ "id" ]
+    },
+    "bindingType" : "HTTP",
+    "http" : {
+      "method" : "GET",
+      "path" : "/products/{id}",
+      "pathParams" : [ "id" ],
+      "query" : [ ],
+      "headers" : [ ],
+      "bodyArg" : ""
+    },
+    "binding" : {
+      "type" : "HTTP",
+      "method" : "GET",
+      "path" : "/products/{id}",
+      "pathParameters" : [ "id" ],
+      "queryParameters" : [ ],
+      "headers" : [ ],
+      "bodyArgument" : ""
+    }
+  }, {
+    "name" : "list_categories",
+    "description" : "List the product categories",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : { },
+      "required" : [ ]
+    },
+    "bindingType" : "HTTP",
+    "http" : {
+      "method" : "GET",
+      "path" : "/products/category-list",
+      "pathParams" : [ ],
+      "query" : [ ],
+      "headers" : [ ],
+      "bodyArg" : ""
+    },
+    "binding" : {
+      "type" : "HTTP",
+      "method" : "GET",
+      "path" : "/products/category-list",
+      "pathParameters" : [ ],
+      "queryParameters" : [ ],
+      "headers" : [ ],
+      "bodyArgument" : ""
+    }
+  }, {
+    "name" : "add_product",
+    "description" : "Add a product. The demo shop answers as if it was saved",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "product" : {
+          "type" : "object",
+          "description" : "The product",
+          "properties" : {
+            "title" : {
+              "type" : "string",
+              "description" : "Product name"
+            },
+            "price" : {
+              "type" : "number",
+              "minimum" : 0,
+              "description" : "Price in US dollars"
+            },
+            "category" : {
+              "type" : "string",
+              "description" : "Category, such as laptops"
+            }
+          },
+          "required" : [ "title" ]
+        }
+      },
+      "required" : [ "product" ]
+    },
+    "bindingType" : "HTTP",
+    "http" : {
+      "method" : "POST",
+      "path" : "/products/add",
+      "pathParams" : [ ],
+      "query" : [ ],
+      "headers" : [ ],
+      "bodyArg" : "product"
+    },
+    "binding" : {
+      "type" : "HTTP",
+      "method" : "POST",
+      "path" : "/products/add",
+      "pathParameters" : [ ],
+      "queryParameters" : [ ],
+      "headers" : [ ],
+      "bodyArgument" : "product"
+    }
+  }, {
+    "name" : "update_product",
+    "description" : "Change the name, price or category of a product",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "minimum" : 1,
+          "description" : "Product id"
+        },
+        "product" : {
+          "type" : "object",
+          "description" : "The product",
+          "properties" : {
+            "title" : {
+              "type" : "string",
+              "description" : "Product name"
+            },
+            "price" : {
+              "type" : "number",
+              "minimum" : 0,
+              "description" : "Price in US dollars"
+            },
+            "category" : {
+              "type" : "string",
+              "description" : "Category, such as laptops"
+            }
+          },
+          "required" : [ ]
+        }
+      },
+      "required" : [ "id", "product" ]
+    },
+    "bindingType" : "HTTP",
+    "http" : {
+      "method" : "PUT",
+      "path" : "/products/{id}",
+      "pathParams" : [ "id" ],
+      "query" : [ ],
+      "headers" : [ ],
+      "bodyArg" : "product"
+    },
+    "binding" : {
+      "type" : "HTTP",
+      "method" : "PUT",
+      "path" : "/products/{id}",
+      "pathParameters" : [ "id" ],
+      "queryParameters" : [ ],
+      "headers" : [ ],
+      "bodyArgument" : "product"
+    }
+  }, {
+    "name" : "delete_product",
+    "description" : "Delete a product",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "minimum" : 1,
+          "description" : "Product id"
+        }
+      },
+      "required" : [ "id" ]
+    },
+    "bindingType" : "HTTP",
+    "http" : {
+      "method" : "DELETE",
+      "path" : "/products/{id}",
+      "pathParams" : [ "id" ],
+      "query" : [ ],
+      "headers" : [ ],
+      "bodyArg" : ""
+    },
+    "binding" : {
+      "type" : "HTTP",
+      "method" : "DELETE",
+      "path" : "/products/{id}",
+      "pathParameters" : [ "id" ],
+      "queryParameters" : [ ],
+      "headers" : [ ],
+      "bodyArgument" : ""
+    }
+  }, {
+    "name" : "price_with_tax",
+    "description" : "Add sales tax to a price",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "price" : {
+          "type" : "number",
+          "minimum" : 0,
+          "description" : "Price before tax"
+        },
+        "taxPercent" : {
+          "type" : "number",
+          "minimum" : 0,
+          "maximum" : 100,
+          "default" : 18,
+          "description" : "Tax in percent"
+        }
+      },
+      "required" : [ "price" ]
+    },
+    "annotations" : {
+      "readOnlyHint" : true
+    },
+    "bindingType" : "CUSTOM",
+    "custom" : {
+      "handler" : "price_with_tax",
+      "source" : "type Arguments = { price?: unknown; taxPercent?: unknown };\n\n/** Adds sales tax to a price and rounds to cents. */\nexport default async function handler(args: Arguments) {\n  const price = Number(args.price);\n  const taxPercent = Number(args.taxPercent ?? 18);\n  if (!Number.isFinite(price) || !Number.isFinite(taxPercent)) throw new Error('price and taxPercent must be numbers');\n  const tax = Math.round(price * taxPercent) / 100;\n  return { price, taxPercent, tax, total: Math.round((price + tax) * 100) / 100 };\n}\n",
+      "readOnly" : true
+    },
+    "binding" : {
+      "type" : "CUSTOM",
+      "handler" : "price_with_tax",
+      "source" : "type Arguments = { price?: unknown; taxPercent?: unknown };\n\n/** Adds sales tax to a price and rounds to cents. */\nexport default async function handler(args: Arguments) {\n  const price = Number(args.price);\n  const taxPercent = Number(args.taxPercent ?? 18);\n  if (!Number.isFinite(price) || !Number.isFinite(taxPercent)) throw new Error('price and taxPercent must be numbers');\n  const tax = Math.round(price * taxPercent) / 100;\n  return { price, taxPercent, tax, total: Math.round((price + tax) * 100) / 100 };\n}\n"
+    }
+  }, {
+    "name" : "server_time",
+    "description" : "The current time on the server",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : { },
+      "required" : [ ]
+    },
+    "bindingType" : "BUILTIN",
+    "builtin" : {
+      "operation" : "CURRENT_TIME",
+      "argument" : "",
+      "template" : "",
+      "value" : ""
+    },
+    "binding" : {
+      "type" : "BUILTIN",
+      "operation" : "CURRENT_TIME"
+    }
+  } ],
+  "resources" : [ {
+    "uri" : "docs://catalog-guide",
+    "name" : "catalog_guide",
+    "description" : "How to use the product catalog",
+    "mimeType" : "text/plain",
+    "text" : "Use search_products to find a product, then get_product for its details. Changes are not kept: this is a demo shop."
+  }, {
+    "uri" : "images://shop-logo",
+    "name" : "shop_logo",
+    "description" : "Logo of the demo shop",
+    "mimeType" : "image/png",
+    "blob" : "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+  }, {
+    "uri" : "product://{id}",
+    "name" : "product_page",
+    "description" : "One product, read from the shop each time",
+    "mimeType" : "application/json",
+    "completions" : {
+      "id" : [ "1", "10", "100", "101", "121" ]
+    },
+    "binding" : {
+      "method" : "GET",
+      "path" : "/products/{id}",
+      "pathParameters" : [ "id" ]
+    }
+  }, {
+    "uri" : "category://{category}",
+    "name" : "category_page",
+    "description" : "The products of a category",
+    "mimeType" : "application/json",
+    "completions" : {
+      "category" : [ "beauty", "fragrances", "furniture", "groceries", "laptops", "smartphones", "sunglasses", "tablets" ]
+    },
+    "binding" : {
+      "method" : "GET",
+      "path" : "/products/category/{category}",
+      "pathParameters" : [ "category" ]
+    }
+  } ],
+  "prompts" : [ {
+    "name" : "recommend_product",
+    "description" : "Recommend a product of a category within a budget",
+    "arguments" : [ {
+      "name" : "category",
+      "description" : "Category to look in",
+      "required" : true,
+      "completions" : [ "beauty", "fragrances", "furniture", "groceries", "laptops", "smartphones", "sunglasses", "tablets" ]
+    }, {
+      "name" : "budget",
+      "description" : "Most to spend, in US dollars",
+      "required" : true
+    } ],
+    "messages" : [ {
+      "role" : "user",
+      "text" : "Recommend one product of the category {{category}} for at most {{budget}} US dollars."
+    }, {
+      "role" : "assistant",
+      "text" : "I will look at the {{category}} products and compare price and rating."
+    }, {
+      "role" : "user",
+      "text" : "Give the name, the price with tax and one reason."
+    } ]
+  }, {
+    "name" : "describe_product",
+    "description" : "Write a short product description",
+    "template" : "Read product://{{id}} and write two sentences for the shop page.",
+    "arguments" : [ {
+      "name" : "id",
+      "description" : "Product id",
+      "required" : true
+    } ]
+  } ],
+  "runtimePolicy" : {
+    "logging" : true,
+    "metrics" : false,
+    "tracing" : false,
+    "retries" : false,
+    "circuitBreaker" : false
+  },
+  "upstream" : {
+    "baseUrl" : "https://dummyjson.com"
+  }
+}

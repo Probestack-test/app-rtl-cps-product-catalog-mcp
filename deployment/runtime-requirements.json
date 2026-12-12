@@ -1,0 +1,49 @@
+{
+  "documentStandard" : "FORGESPHERE_MCP_RUNTIME_REQUIREMENTS",
+  "documentVersion" : "1.0",
+  "transport" : "STREAMABLE_HTTP",
+  "mcpPath" : "/mcp",
+  "deploymentTarget" : "CLOUD_RUN",
+  "authentication" : {
+    "mode" : "NONE"
+  },
+  "environment" : [ {
+    "name" : "FORGESPHERE_CREDENTIALS_URL",
+    "required" : false,
+    "kind" : "configuration",
+    "providedBy" : "FORGESPHERE_RUNTIME_IDENTITY"
+  }, {
+    "name" : "FORGESPHERE_RUNTIME_CLIENT_ID",
+    "required" : false,
+    "kind" : "configuration",
+    "providedBy" : "FORGESPHERE_RUNTIME_IDENTITY"
+  }, {
+    "name" : "FORGESPHERE_RUNTIME_CLIENT_SECRET",
+    "required" : false,
+    "kind" : "secret",
+    "providedBy" : "FORGESPHERE_RUNTIME_IDENTITY"
+  }, {
+    "name" : "UPSTREAM_BASE_URL",
+    "required" : false,
+    "kind" : "configuration"
+  }, {
+    "name" : "MCP_ALLOWED_HOSTS",
+    "required" : true,
+    "kind" : "configuration"
+  }, {
+    "name" : "MCP_ALLOWED_ORIGINS",
+    "required" : true,
+    "kind" : "configuration"
+  } ],
+  "operations" : {
+    "healthEndpointsEnabled" : true,
+    "metricsEndpointEnabled" : true,
+    "metricsPath" : "/metrics",
+    "traceContextPropagationEnabled" : false
+  },
+  "secretPolicy" : {
+    "logSecretValues" : false,
+    "resolveAtDeployment" : true,
+    "embedValuesInBundle" : false
+  }
+}
