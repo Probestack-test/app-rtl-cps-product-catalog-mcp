@@ -12,14 +12,6 @@
     "key" : "mcpPath",
     "value" : "/mcp",
     "description" : "The MCP endpoint path."
-  }, {
-    "key" : "apiKeyHeader",
-    "value" : "X-API-Key",
-    "description" : "The configured API key header name."
-  }, {
-    "key" : "apiKey",
-    "value" : "",
-    "description" : "Paste an access key from the server's Credentials page in ForgeSphere."
   } ],
   "item" : [ {
     "name" : "server/discover",
@@ -37,9 +29,6 @@
       }, {
         "key" : "Mcp-Method",
         "value" : "server/discover"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -75,9 +64,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "search_products"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -113,9 +99,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "get_product"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -151,9 +134,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "list_categories"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -189,9 +169,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "add_product"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -227,9 +204,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "update_product"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -265,9 +239,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "delete_product"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -303,9 +274,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "price_with_tax"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -341,9 +309,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "server_time"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -379,9 +344,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "docs://catalog-guide"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -417,9 +379,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "images://shop-logo"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -452,9 +411,6 @@
       }, {
         "key" : "Mcp-Method",
         "value" : "resources/read"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -487,9 +443,6 @@
       }, {
         "key" : "Mcp-Method",
         "value" : "resources/read"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -525,9 +478,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "recommend_product"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
@@ -563,9 +513,6 @@
       }, {
         "key" : "Mcp-Name",
         "value" : "describe_product"
-      }, {
-        "key" : "{{apiKeyHeader}}",
-        "value" : "{{apiKey}}"
       } ],
       "url" : {
         "raw" : "{{baseUrl}}{{mcpPath}}",
