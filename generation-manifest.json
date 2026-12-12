@@ -6,7 +6,7 @@
   "language" : "TYPESCRIPT",
   "languageVersion" : "22",
   "transport" : "STREAMABLE_HTTP",
-  "authentication" : "NONE",
+  "authentication" : "API_KEY",
   "logging" : "CONSOLE",
   "observability" : [ "HEALTH_CHECKS", "METRICS" ],
   "resiliency" : [ "TIMEOUTS", "RETRY", "CIRCUIT_BREAKER" ],
@@ -18,9 +18,9 @@
   "deploymentTarget" : "CLOUD_RUN",
   "clientConfigsIncluded" : false,
   "tests" : {
-    "protocolTests" : true,
+    "testCollection" : true,
     "unitTests" : true,
-    "testCollection" : true
+    "protocolTests" : true
   },
   "testCategories" : [ "POSITIVE", "NEGATIVE" ],
   "files" : [ ".dockerignore", ".env.example", ".github/workflows/ci-cd.yml", ".gitignore", ".npmrc", "Dockerfile", "README.md", "contracts/canonical-mcp-definition.json", "contracts/mcp-definition.json", "deployment/runtime-requirements.json", "generation-manifest.json", "mock/mock-service-manifest.json", "package.json", "postman/product-catalog-mcp.postman_collection.json", "src/catalog.ts", "src/custom/index.ts", "src/custom/price_with_tax.ts", "src/forgesphere-credentials.ts", "src/http.ts", "src/logger.ts", "src/server.ts", "src/telemetry.ts", "testing/test-assets-manifest.json", "tests/http.test.mjs", "tests/unit.test.mjs", "tsconfig.json" ]
