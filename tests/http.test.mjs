@@ -11,7 +11,7 @@ const meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28',
   'io.modelcontextprotocol/clientCapabilities': {} };
 const discover = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'server/discover', params: { _meta: meta } });
 const wireHeaders = { Origin: origin, Accept: 'application/json, text/event-stream',
-  'Content-Type': 'application/json', 'Mcp-Method': 'server/discover' };
+  'Content-Type': 'application/json', 'Mcp-Method': 'server/discover', 'X-API-Key': apiKey };
 const endpoint = origin + '/mcp';
 describe('generated MCP capabilities over HTTP', () => {
   beforeAll(async () => {
@@ -65,7 +65,7 @@ describe('generated MCP capabilities over HTTP', () => {
   });
   it('lists generated capabilities through the MCP client', async () => {
   const client = new Client({ name: 'generated-http-test', version: '1.0.0' }, { versionNegotiation: { mode: 'auto' } });
-  const headers = { Origin: origin };
+  const headers = { Origin: origin, 'X-API-Key': apiKey };
     try {
       await client.connect(new StreamableHTTPClientTransport(new URL(origin + '/mcp'), { requestInit: { headers } }));
       if (true) expect((await client.listTools()).tools.length).toBe(8);
