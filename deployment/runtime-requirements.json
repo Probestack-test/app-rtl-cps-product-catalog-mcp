@@ -5,21 +5,24 @@
   "mcpPath" : "/mcp",
   "deploymentTarget" : "CLOUD_RUN",
   "authentication" : {
-    "mode" : "NONE"
+    "mode" : "API_KEY",
+    "header" : "X-API-Key",
+    "keysManagedBy" : "FORGESPHERE",
+    "rotation" : "keys are created, rotated and revoked in ForgeSphere; no redeploy"
   },
   "environment" : [ {
     "name" : "FORGESPHERE_CREDENTIALS_URL",
-    "required" : false,
+    "required" : true,
     "kind" : "configuration",
     "providedBy" : "FORGESPHERE_RUNTIME_IDENTITY"
   }, {
     "name" : "FORGESPHERE_RUNTIME_CLIENT_ID",
-    "required" : false,
+    "required" : true,
     "kind" : "configuration",
     "providedBy" : "FORGESPHERE_RUNTIME_IDENTITY"
   }, {
     "name" : "FORGESPHERE_RUNTIME_CLIENT_SECRET",
-    "required" : false,
+    "required" : true,
     "kind" : "secret",
     "providedBy" : "FORGESPHERE_RUNTIME_IDENTITY"
   }, {
@@ -42,8 +45,8 @@
     "traceContextPropagationEnabled" : false
   },
   "secretPolicy" : {
-    "logSecretValues" : false,
+    "embedValuesInBundle" : false,
     "resolveAtDeployment" : true,
-    "embedValuesInBundle" : false
+    "logSecretValues" : false
   }
 }

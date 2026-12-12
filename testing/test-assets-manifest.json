@@ -2,7 +2,7 @@
   "manifestVersion" : "1.0",
   "targetProtocolVersion" : "2026-07-28",
   "transport" : "STREAMABLE_HTTP",
-  "authentication" : "NONE",
+  "authentication" : "API_KEY",
   "toolCount" : 8,
   "bindingCoverage" : {
     "HTTP" : 6,
@@ -10,9 +10,9 @@
     "BUILTIN" : 1
   },
   "generatedTests" : {
-    "unit" : true,
+    "protocol" : true,
     "collection" : true,
-    "protocol" : true
+    "unit" : true
   },
   "testCategories" : [ "POSITIVE", "NEGATIVE" ],
   "readinessChecks" : [ "SERVER_STARTUP", "MCP_INITIALIZE_OR_STATELESS_DISCOVERY", "TOOLS_LIST", "TOOL_EXECUTION", "TRANSPORT_CONFORMANCE", "AUTHENTICATION_ENFORCEMENT", "SECRET_REFERENCE_RESOLUTION", "OBSERVABILITY_EXPORT" ],

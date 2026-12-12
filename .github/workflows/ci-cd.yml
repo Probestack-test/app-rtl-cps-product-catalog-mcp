@@ -82,14 +82,42 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # The server signs in to ForgeSphere with its own secret. ForgeSphere gives it to this repository's workflow only,
+      # recognized by the identity token GitHub signs for the run, so it is never written into the repository.
+      - name: Get the server's ForgeSphere credential
+        env:
+          OWN_SECRET: ${{ secrets.FORGESPHERE_RUNTIME_CLIENT_SECRET }}
+        run: |
+          if [ -n "$OWN_SECRET" ]; then
+            echo "Using the repository secret FORGESPHERE_RUNTIME_CLIENT_SECRET."
+            exit 0
+          fi
+          identity=$(curl -sSf --retry 3 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=forgesphere-mcp-runtime" | jq -r '.value')
+          echo "::add-mask::$identity"
+          status=$(curl -sS --retry 3 -o "$RUNNER_TEMP/runtime.json" -w '%{http_code}' -X POST 'https://forgesphere.probestack.io/api-development/v1/mcp-runtime/identity' \
+            -H "Authorization: Bearer $identity" -H 'Content-Type: application/json' \
+            -d '{"clientId":"fsmr_444f4dcd1f6c212e4972e59a"}')
+          if [ "$status" != "200" ]; then
+            reason=$(jq -r '.message // empty' "$RUNNER_TEMP/runtime.json" 2>/dev/null || true)
+            echo "::error::ForgeSphere did not give this workflow the server's credential (HTTP $status). $reason"
+            exit 1
+          fi
+          secret=$(jq -r '.clientSecret' "$RUNNER_TEMP/runtime.json")
+          rm -f "$RUNNER_TEMP/runtime.json"
+          echo "::add-mask::$secret"
+          echo "FORGESPHERE_RUNTIME_CLIENT_SECRET=$secret" >> "$GITHUB_ENV"
+
       # The server refuses to start without its credentials, so fail here with a clear message
       # instead of with a Cloud Run revision that never becomes ready.
       - name: Verify required secrets
         env:
-          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_51268d4ea001dcae12b54cbc74202584b8f5f0c39c8c0020' }}
+          FORGESPHERE_CREDENTIALS_URL: ${{ secrets.FORGESPHERE_CREDENTIALS_URL || 'https://forgesphere.probestack.io/api-development/v1/mcp-runtime/credentials' }}
+          FORGESPHERE_RUNTIME_CLIENT_ID: ${{ secrets.FORGESPHERE_RUNTIME_CLIENT_ID || 'fsmr_444f4dcd1f6c212e4972e59a' }}
+          FORGESPHERE_RUNTIME_CLIENT_SECRET: ${{ secrets.FORGESPHERE_RUNTIME_CLIENT_SECRET || env.FORGESPHERE_RUNTIME_CLIENT_SECRET }}
         run: |
           missing=0
-          for name in MCP_API_KEYS; do
+          for name in FORGESPHERE_CREDENTIALS_URL FORGESPHERE_RUNTIME_CLIENT_ID FORGESPHERE_RUNTIME_CLIENT_SECRET; do
             if [ -z "${!name}" ]; then
               echo "::error::The repository secret $name is not set. Add it under Settings > Secrets and variables > Actions, or run: gh secret set $name"
               missing=1
@@ -171,13 +199,15 @@ jobs:
       - name: Deploy to Cloud Run
         if: true
         env:
-          MCP_API_KEYS: ${{ secrets.MCP_API_KEYS || 'mcp_51268d4ea001dcae12b54cbc74202584b8f5f0c39c8c0020' }}
+          FORGESPHERE_CREDENTIALS_URL: ${{ secrets.FORGESPHERE_CREDENTIALS_URL || 'https://forgesphere.probestack.io/api-development/v1/mcp-runtime/credentials' }}
+          FORGESPHERE_RUNTIME_CLIENT_ID: ${{ secrets.FORGESPHERE_RUNTIME_CLIENT_ID || 'fsmr_444f4dcd1f6c212e4972e59a' }}
+          FORGESPHERE_RUNTIME_CLIENT_SECRET: ${{ secrets.FORGESPHERE_RUNTIME_CLIENT_SECRET || env.FORGESPHERE_RUNTIME_CLIENT_SECRET }}
           UPSTREAM_BASE_URL: ${{ vars.UPSTREAM_BASE_URL }}
         run: |
           IMAGE_NAME=${{ env.ARTIFACT_REGISTRY_HOST }}/${{ env.PROJECT_ID }}/${{ env.REPOSITORY }}/${{ env.SERVICE_NAME }}
           # Environment variables go through a file so values containing commas (a list of API keys) survive.
-          jq -n --arg MCP_API_KEYS "$MCP_API_KEYS" --arg UPSTREAM_BASE_URL "$UPSTREAM_BASE_URL" \
-            '{MCP_API_KEYS: $MCP_API_KEYS, UPSTREAM_BASE_URL: $UPSTREAM_BASE_URL} | with_entries(select(.value != ""))' > "$RUNNER_TEMP/env.json"
+          jq -n --arg FORGESPHERE_CREDENTIALS_URL "$FORGESPHERE_CREDENTIALS_URL" --arg FORGESPHERE_RUNTIME_CLIENT_ID "$FORGESPHERE_RUNTIME_CLIENT_ID" --arg FORGESPHERE_RUNTIME_CLIENT_SECRET "$FORGESPHERE_RUNTIME_CLIENT_SECRET" --arg UPSTREAM_BASE_URL "$UPSTREAM_BASE_URL" \
+            '{FORGESPHERE_CREDENTIALS_URL: $FORGESPHERE_CREDENTIALS_URL, FORGESPHERE_RUNTIME_CLIENT_ID: $FORGESPHERE_RUNTIME_CLIENT_ID, FORGESPHERE_RUNTIME_CLIENT_SECRET: $FORGESPHERE_RUNTIME_CLIENT_SECRET, UPSTREAM_BASE_URL: $UPSTREAM_BASE_URL} | with_entries(select(.value != ""))' > "$RUNNER_TEMP/env.json"
           gcloud run deploy ${{ env.SERVICE_NAME }} \
             --image=${IMAGE_NAME}:${{ github.sha }} \
             --platform=managed \
